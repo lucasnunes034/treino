@@ -27,7 +27,6 @@
         .exercise-series { font-size: 16px; color: var(--primary); font-weight: bold; margin-bottom: 5px; transition: 0.3s; }
         .exercise-obs { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
 
-        /* Estilos do novo Input de Cargas */
         .carga-container { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #333; }
         .carga-label { font-size: 14px; color: var(--text-muted); font-weight: bold; }
         .carga-input { background-color: #2a2a2a; color: var(--primary); border: 1px solid #444; border-radius: 5px; padding: 8px; width: 80px; text-align: center; font-size: 16px; font-weight: bold; outline: none; }
@@ -68,25 +67,25 @@
                 { name: "Prancha Ventral", series: "3x até a falha", obs: "CORE." }
             ],
             "Terça": [
+                { name: "Puxada Frontal (Pegada Aberta)", series: "4x 8-12 reps", obs: "Expandir a dorsal." },
+                { name: "Remada na Máquina / Apoiada", series: "4x 8-10 reps", obs: "Peito no apoio, soca carga com segurança." },
+                { name: "Remada Unilateral (Serrote)", series: "3x 10-12 reps", obs: "Alongar bem a fibra lá embaixo antes de puxar." },
+                { name: "Pulldown com Corda na Polia", series: "3x 12-15 reps", obs: "Braço reto, puxa abrindo a corda no quadril." },
+                { name: "Crucifixo Inverso (Máquina ou Polia)", series: "4x 15 reps", obs: "Posterior de ombro e densidade." }
+            ],
+            "Quarta": [
                 { name: "Agachamento Livre", series: "4x 8-10 reps", obs: "Descer o máximo mantendo a postura reta." },
                 { name: "Leg Press 45º", series: "4x 10-12 reps", obs: "Pés no meio, força no calcanhar." },
                 { name: "Mesa Flexora", series: "4x 10-12 reps", obs: "Segurar a descida por 3 segundos." },
                 { name: "Cadeira Extensora", series: "4x 12-15 reps", obs: "Chutar e segurar o peso no alto 2 segs." },
                 { name: "Panturrilha", series: "5x 15-20 reps", obs: "Leg Press ou Máquina." }
             ],
-            "Quarta": [
-                { name: "Puxada Frontal (Pegada Aberta)", series: "4x 8-12 reps", obs: "Expandir a dorsal." },
-                { name: "Remada na Máquina / Apoiada", series: "4x 8-10 reps", obs: "Peito no apoio, soca carga. Protege a lombar." },
-                { name: "Remada Unilateral (Serrote)", series: "3x 10-12 reps", obs: "Alongar bem a fibra lá embaixo antes de puxar." },
-                { name: "Pulldown na Polia Alta", series: "3x 12-15 reps", obs: "Braço reto, puxa pro quadril." },
-                { name: "Crucifixo Inverso (Máquina ou Polia)", series: "4x 15 reps", obs: "Posterior de ombro forte." }
-            ],
             "Quinta": [
-                { name: "Elevação Lateral com Halteres", series: "5x 12-15 reps", obs: "O construtor da largura. Cotovelo lidera." },
-                { name: "Desenvolvimento com Halteres", series: "3x 8-10 reps", obs: "Carga pesada para densidade do ombro." },
-                { name: "Elevação Lateral na Polia", series: "3x 12-15 reps", obs: "Tensão contínua no cabo." },
+                { name: "Desenvolvimento com Halteres", series: "3x 8-10 reps", obs: "Carga pesada para densidade geral do ombro." },
+                { name: "Elevação Lateral (Halteres ou Polia)", series: "4x 12-15 reps", obs: "Execução limpa, cotovelo liderando." },
+                { name: "Elevação Frontal (Halteres ou Anilha)", series: "3x 10-12 reps", obs: "Carga moderada e controle na descida." },
                 { name: "Crucifixo Inverso com Halteres", series: "4x 12-15 reps", obs: "Tronco inclinado. Foco total no posterior." },
-                { name: "Encolhimento de Ombros", series: "5x 10-12 reps", obs: "Segura 2 segs no topo apertando o trapézio." },
+                { name: "Encolhimento de Ombros", series: "4x 10-12 reps", obs: "Segura 2 segs no topo apertando o trapézio." },
                 { name: "Elevação de Pernas em Suspensão", series: "4x até a falha", obs: "CORE." }
             ],
             "Sexta": [
@@ -95,7 +94,7 @@
                 { name: "Tríceps Coice Unilateral na Polia", series: "3x 12-15 reps", obs: "Sem pegador. Trava o cotovelo e chuta." },
                 { name: "Rosca Direta (Barra W ou Halteres)", series: "4x 8-10 reps", obs: "Sem jogar o tronco para trás." },
                 { name: "Rosca Inclinada com Halteres", series: "3x 10-12 reps", obs: "Banco inclinado, braço para trás do corpo." },
-                { name: "Rosca Martelo", series: "3x 12-15 reps", obs: "Desenvolve o braquial." }
+                { name: "Rosca Martelo", series: "3x 12-15 reps", obs: "Desenvolve o braquial e a espessura do braço." }
             ]
         };
 
@@ -104,7 +103,6 @@
         const diasSemana = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
         let hoje = diasSemana[new Date().getDay()];
         
-        // Se for fim de semana, abre na segunda por padrão
         if (hoje === 'Domingo' || hoje === 'Sábado') hoje = 'Segunda';
 
         function toggleDone(day, index, cardElement) {
@@ -119,7 +117,6 @@
             localStorage.setItem('done_' + day, JSON.stringify(doneExercises));
         }
 
-        // Função para salvar a carga dinamicamente
         function salvarCarga(day, index, value) {
             localStorage.setItem(`carga_${day}_${index}`, value);
         }
@@ -134,7 +131,6 @@
                     card.className = 'exercise-card';
                     if (doneExercises.includes(index)) card.classList.add('done');
 
-                    // Recupera a carga salva, se houver
                     const savedCarga = localStorage.getItem(`carga_${day}_${index}`) || '';
 
                     card.innerHTML = `
@@ -149,7 +145,6 @@
                         </div>
                     `;
                     
-                    // O clique na div (menos no input) marca como concluído
                     card.onclick = () => toggleDone(day, index, card);
                     workoutContainer.appendChild(card);
                 });
